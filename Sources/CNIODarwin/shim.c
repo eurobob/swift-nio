@@ -88,10 +88,22 @@ const int CNIODarwin_IPTOS_ECN_MASK = IPTOS_ECN_MASK;
 const int CNIODarwin_IPTOS_ECN_ECT0 = IPTOS_ECN_ECT0;
 const int CNIODarwin_IPTOS_ECN_ECT1 = IPTOS_ECN_ECT1;
 const int CNIODarwin_IPTOS_ECN_CE = IPTOS_ECN_CE;
+#ifdef IPV6_RECVPKTINFO
 const int CNIODarwin_IPV6_RECVPKTINFO = IPV6_RECVPKTINFO;
+#else
+const int CNIODarwin_IPV6_RECVPKTINFO = -1;
+#endif
+#ifdef IPV6_PKTINFO
 const int CNIODarwin_IPV6_PKTINFO = IPV6_PKTINFO;
+#else
+const int CNIODarwin_IPV6_PKTINFO = -1;
+#endif
 
+#ifdef IOCTL_VM_SOCKETS_GET_LOCAL_CID
 const unsigned long CNIODarwin_IOCTL_VM_SOCKETS_GET_LOCAL_CID = IOCTL_VM_SOCKETS_GET_LOCAL_CID;
+#else
+const unsigned long CNIODarwin_IOCTL_VM_SOCKETS_GET_LOCAL_CID = 0;
+#endif
 
 const char* CNIODarwin_dirent_dname(struct dirent* ent) {
     return ent->d_name;
